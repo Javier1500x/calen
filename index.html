@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Adviento - Día 4 🎄📼</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Retro & Navideño -->
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Permanent+Marker&family=VT323&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti para la sorpresa final -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top, #1e3a2f 0%, #0f1f19 60%, #09120e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-christmas {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        .font-marker {
+            font-family: 'Permanent Marker', cursive;
+        }
+
+        .font-retro {
+            font-family: 'VT323', monospace;
+        }
+
+        /* Animación de nieve */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 50;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        /* Animación de giro para los carretes del cassette */
+        @keyframes spinReel {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .spinning {
+            animation: spinReel 2.5s linear infinite;
+        }
+
+        /* Textura sutil de plástico retro para el cassette */
+        .cassette-plastic {
+            background: linear-gradient(145deg, #2b2d31, #1e1f22);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.6),
+                inset 0 2px 3px rgba(255,255,255,0.15),
+                inset 0 -3px 6px rgba(0,0,0,0.8);
+        }
+
+        /* Etiqueta de papel noventera */
+        .cassette-label {
+            background-color: #fdf6e3;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 23px,
+                #e2d5b5 24px
+            );
+        }
+
+        /* Botones estilo Walkman mecánico */
+        .walkman-btn {
+            background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 100%);
+            box-shadow: 0 5px 0 #4b5563, 0 8px 15px rgba(0,0,0,0.4);
+            transition: all 0.1s ease;
+        }
+
+        .walkman-btn:active, .walkman-btn.active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #4b5563, 0 3px 6px rgba(0,0,0,0.4);
+        }
+
+        /* Brillo dorado para el premio */
+        @keyframes shine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(90deg, #d97706 0%, #fbbf24 25%, #fef3c7 50%, #fbbf24 75%, #d97706 100%);
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+    </style>
+</head>
+<body class="text-white flex flex-col items-center justify-between p-4 sm:p-6 relative">
+
+    <!-- Luces navideñas superiores decorativas -->
+    <div class="w-full max-w-2xl flex justify-around items-center py-2 mb-2" aria-hidden="true">
+        <span class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_12px_#ef4444] animate-pulse"></span>
+        <span class="w-3 h-3 rounded-full bg-yellow-400 shadow-[0_0_12px_#facc15] animate-pulse" style="animation-delay: 0.3s"></span>
+        <span class="w-3 h-3 rounded-full bg-green-400 shadow-[0_0_12px_#4ade80] animate-pulse" style="animation-delay: 0.6s"></span>
+        <span class="w-3 h-3 rounded-full bg-blue-400 shadow-[0_0_12px_#60a5fa] animate-pulse" style="animation-delay: 0.9s"></span>
+        <span class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_12px_#ef4444] animate-pulse" style="animation-delay: 1.2s"></span>
+        <span class="w-3 h-3 rounded-full bg-yellow-400 shadow-[0_0_12px_#facc15] animate-pulse" style="animation-delay: 1.5s"></span>
+        <span class="w-3 h-3 rounded-full bg-green-400 shadow-[0_0_12px_#4ade80] animate-pulse" style="animation-delay: 1.8s"></span>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="w-full max-w-lg mx-auto my-auto z-10">
+        
+        <!-- Encabezado Calendario de Adviento -->
+        <header class="text-center mb-5">
+            <div class="inline-flex items-center gap-2 bg-red-700/80 border border-red-400/40 px-4 py-1 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-lg mb-2">
+                <span>🎄</span> Calendario de Adviento • Día 04 <span>🎅</span>
+            </div>
+            <h1 class="font-christmas text-4xl sm:text-5xl text-amber-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                Una Nota Especial Para Ti
+            </h1>
+            <p class="text-emerald-200/90 text-xs sm:text-sm mt-1">
+                Buenos días, mi amor ☀️ Escúchala completa antes de que desaparezca...
+            </p>
+        </header>
+
+        <!-- Reloj de Cuenta Regresiva (Fecha de vencimiento: Hoy 12:00 PM) -->
+        <div id="countdown-banner" class="bg-black/50 backdrop-blur-md border border-amber-400/30 rounded-2xl p-3 mb-6 text-center shadow-xl">
+            <p class="text-[11px] uppercase tracking-widest text-amber-200/80 mb-1">
+                ⏳ Este cassette se autodestruye hoy a las 12:00 PM
+            </p>
+            <div id="timer-display" class="font-retro text-2xl sm:text-3xl text-red-400 tracking-widest">
+                --h : --m : --s
+            </div>
+        </div>
+
+        <!-- VISTA PRINCIPAL: CASSETTE NOVENTERO -->
+        <section id="player-section" class="transition-all duration-500">
+            
+            <!-- Cuerpo del Cassette -->
+            <div class="cassette-plastic rounded-3xl p-4 sm:p-6 border-2 border-zinc-700 relative select-none">
+                
+                <!-- Tornillos en las 4 esquinas -->
+                <div class="w-3 h-3 rounded-full bg-zinc-600 border border-zinc-800 absolute top-3 left-3 flex items-center justify-center"><div class="w-2 h-[1px] bg-zinc-900 rotate-45"></div></div>
+                <div class="w-3 h-3 rounded-full bg-zinc-600 border border-zinc-800 absolute top-3 right-3 flex items-center justify-center"><div class="w-2 h-[1px] bg-zinc-900 -rotate-12"></div></div>
+                <div class="w-3 h-3 rounded-full bg-zinc-600 border border-zinc-800 absolute bottom-3 left-3 flex items-center justify-center"><div class="w-2 h-[1px] bg-zinc-900 rotate-90"></div></div>
+                <div class="w-3 h-3 rounded-full bg-zinc-600 border border-zinc-800 absolute bottom-3 right-3 flex items-center justify-center"><div class="w-2 h-[1px] bg-zinc-900 rotate-12"></div></div>
+
+                <!-- Etiqueta adhesiva del Cassette -->
+                <div class="cassette-label rounded-xl p-3 sm:p-4 border-2 border-red-700/80 shadow-inner relative overflow-hidden">
+                    
+                    <!-- Franjas navideñas superiores en la etiqueta -->
+                    <div class="h-3 w-full bg-gradient-to-r from-red-600 via-green-600 to-red-600 rounded-sm mb-2 flex items-center justify-between px-2">
+                        <span class="text-[8px] font-bold text-white tracking-widest">XMAS MIX '94</span>
+                        <span class="text-[8px] font-bold text-white tracking-widest">SIDE A • 60 MIN</span>
+                    </div>
+
+                    <!-- Título escrito a mano con marcador -->
+                    <div class="text-center mb-3">
+                        <p class="font-marker text-zinc-800 text-lg sm:text-xl leading-tight transform -rotate-1">
+                            Para mi persona favorita ❤️🎄
+                        </p>
+                        <p class="text-[11px] text-zinc-500 font-semibold">4 de Diciembre • Edición Mañanera</p>
+                    </div>
+
+                    <!-- Ventana central de la cinta y carretes -->
+                    <div class="bg-zinc-900 rounded-xl p-3 border-2 border-zinc-700 flex items-center justify-between gap-2 sm:gap-4 shadow-inner relative">
+                        
+                        <!-- Carrete Izquierdo -->
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zinc-800 border-4 border-zinc-600 flex items-center justify-center relative">
+                            <div id="reel-left" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-dashed border-white flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-zinc-950"></div>
+                            </div>
+                        </div>
+
+                        <!-- Visor central de cinta magnética -->
+                        <div class="flex-1 h-10 bg-zinc-950/90 rounded-md border border-zinc-700 flex flex-col justify-center items-center px-2 overflow-hidden relative">
+                            <!-- Cinta marrón -->
+                            <div class="w-full h-4 bg-amber-950/80 border-y border-amber-800/50 flex items-center justify-center">
+                                <span id="tape-status" class="font-retro text-xs text-amber-300 tracking-wider">LISTO PARA PLAY</span>
+                            </div>
+                        </div>
+
+                        <!-- Carrete Derecho -->
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zinc-800 border-4 border-zinc-600 flex items-center justify-center relative">
+                            <div id="reel-right" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-dashed border-white flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-zinc-950"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pie de etiqueta -->
+                    <div class="flex justify-between items-center mt-2 text-[10px] font-bold text-zinc-600">
+                        <span>STEREO • DOLBY NR</span>
+                        <span class="text-red-600">❄️ FELIZ NAVIDAD ❄️</span>
+                    </div>
+                </div>
+
+                <!-- Trapecio inferior característico del cassette -->
+                <div class="w-3/4 mx-auto h-6 bg-zinc-900/90 mt-3 rounded-t-xl border-t border-x border-zinc-700 flex justify-around items-center px-6">
+                    <div class="w-2.5 h-2.5 rounded-full bg-zinc-950 border border-zinc-700"></div>
+                    <div class="w-4 h-3 bg-zinc-950 border border-zinc-700 rounded-xs"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-zinc-950 border border-zinc-700"></div>
+                </div>
+            </div>
+
+            <!-- Controles estilo Walkman & Barra de Progreso -->
+            <div class="mt-6 bg-zinc-900/80 backdrop-blur-md border border-zinc-700/80 rounded-2xl p-4 shadow-2xl">
+                
+                <!-- Barra de tiempo y progreso -->
+                <div class="mb-4">
+                    <div class="flex justify-between font-retro text-lg text-emerald-400 mb-1">
+                        <span id="current-time">00:00</span>
+                        <span id="duration-time">00:00</span>
+                    </div>
+                    <div class="w-full h-3 bg-zinc-800 rounded-full overflow-hidden border border-zinc-700 p-0.5">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 rounded-full w-0 transition-all duration-150"></div>
+                    </div>
+                    <p class="text-[11px] text-center text-zinc-400 mt-2">
+                        🎁 Escucha hasta el final sin adelantar para desbloquear tu sorpresa del Día 4
+                    </p>
+                </div>
+
+                <!-- Botones físicos -->
+                <div class="flex items-center justify-center gap-4">
+                    <button id="btn-rewind" onclick="rewindAudio()" class="walkman-btn text-zinc-800 font-bold py-3 px-4 rounded-xl flex flex-col items-center justify-center min-w-[70px]" title="Reiniciar cinta">
+                        <i class="fas fa-backward text-base mb-1"></i>
+                        <span class="text-[10px] font-retro tracking-wider">REW</span>
+                    </button>
+
+                    <button id="btn-play" onclick="togglePlay()" class="walkman-btn text-red-700 font-bold py-3 px-6 rounded-xl flex flex-col items-center justify-center min-w-[95px]" title="Reproducir / Pausar">
+                        <i id="play-icon" class="fas fa-play text-lg mb-1"></i>
+                        <span id="play-text" class="text-xs font-retro tracking-wider">PLAY</span>
+                    </button>
+
+                    <button id="btn-stop" onclick="stopAudio()" class="walkman-btn text-zinc-800 font-bold py-3 px-4 rounded-xl flex flex-col items-center justify-center min-w-[70px]" title="Detener">
+                        <i class="fas fa-stop text-base mb-1"></i>
+                        <span class="text-[10px] font-retro tracking-wider">STOP</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- AQUÍ PONES TU NOTA DE VOZ GRABADA APARTE                              -->
+            <!-- Instrucciones: Reemplaza el 'src' de abajo con el nombre de tu archivo -->
+            <!-- de audio (ejemplo: "nota-de-voz.mp3" o un enlace directo de audio).   -->
+            <!-- ===================================================================== -->
+            <audio id="voice-note" preload="metadata">
+                <!-- Pega aquí tu archivo mp3/m4a/ogg. Dejo un audio suave de respaldo para que pruebes el funcionamiento -->
+                <source src="nota-de-voz.mp3" type="audio/mpeg">
+                <source src="https://actions.google.com/sounds/v1/ambiences/warm_fireplace.ogg" type="audio/ogg">
+            </audio>
+        </section>
+
+        <!-- VISTA DE PREMIO DESBLOQUEADO (Oculta hasta terminar la nota de voz) -->
+        <section id="reward-section" class="hidden transform transition-all duration-700 scale-95 opacity-0">
+            <div class="bg-gradient-to-b from-red-900 via-red-950 to-zinc-950 border-2 border-amber-400 rounded-3xl p-6 text-center shadow-[0_0_50px_rgba(251,191,36,0.35)] relative overflow-hidden">
+                
+                <div class="inline-block bg-amber-400 text-zinc-950 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-3 shadow">
+                    ✨ ¡Misión Cumplida • Día 4 Desbloqueado! ✨
+                </div>
+
+                <h2 class="font-christmas text-4xl sm:text-5xl text-amber-300 mb-2">
+                    ¡Te Ganaste un Regalo!
+                </h2>
+                <p class="text-red-100 text-sm mb-5">
+                    Por escuchar mi nota de voz hasta el último segundo, hoy toca consentirte como te mereces 💄✨
+                </p>
+
+                <!-- Tarjeta/Cupón Dorado de Maquillaje -->
+                <div class="gold-shimmer p-0.5 rounded-2xl shadow-xl mb-5">
+                    <div class="bg-zinc-950 rounded-2xl p-5 border border-amber-300/40 relative">
+                        <div class="text-4xl mb-2">💄💋✨</div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-amber-300 tracking-wide">
+                            VALE POR MAQUILLAJE FAVORITO
+                        </h3>
+                        <p class="text-zinc-300 text-xs sm:text-sm mt-2 leading-relaxed">
+                            Válido por ese labial, gloss, rubor o paleta que tanto te gusta (es imaginario ajajaja).
+                        </p>
+                        <div class="mt-4 pt-3 border-t border-dashed border-amber-500/40 flex justify-between items-center text-xs text-amber-200/80 font-retro">
+                            <span>CÓDIGO: XMAS-GLAM-04</span>
+                            <span>100% PAGADO POR TU NOVIO ❤️</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="launchConfetti()" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold py-3 px-5 rounded-xl transition shadow-lg text-sm">
+                        🎉 ¡Celebrar!
+                    </button>
+                    <button onclick="backToCassette()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-semibold py-3 px-5 rounded-xl transition border border-zinc-600 text-sm">
+                        📼 Volver a escuchar cassette
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA DE CADUCADO (Si intenta abrirlo después de las 12:00 PM del día 4) -->
+        <section id="expired-section" class="hidden">
+            <div class="bg-zinc-900/90 border-2 border-red-500/50 rounded-3xl p-8 text-center shadow-2xl">
+                <div class="text-5xl mb-4">⏰❄️</div>
+                <h2 class="font-christmas text-4xl text-red-400 mb-2">
+                    ¡Oh no! El tiempo terminó
+                </h2>
+                <p class="text-zinc-300 text-sm leading-relaxed mb-4">
+                   El cassette <strong>Día 4</strong> expiró hoy a las <strong>12:00 PM</strong>.
+                </p>
+                <p class="text-amber-300 text-xs italic">
+                    Tendrás que pedir perdon :C
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. CONFIGURACIÓN DE FECHA DE VENCIMIENTO
+        // ==========================================
+        // Compara la fecha y hora actual del dispositivo contra el 4 de diciembre a las 12:00 PM
+        // (y si se abre otro día después del 4, expira a las 12:00 PM de ese mismo día)
+        function getExpirationDate() {
+            const now = new Date();
+            const target = new Date(now);
+            
+            // Si aún es 3 de diciembre (mes 11 en JS), la fecha límite es mañana 4 de diciembre a las 12:00 PM
+            if (now.getMonth() === 11 && now.getDate() === 3) {
+                target.setDate(4);
+            }
+            
+            target.setHours(12, 0, 0, 0);
+            return target;
+        }
+
+        const expirationTimestamp = getExpirationDate().getTime();
+
+        // ==========================================
+        // 2. ELEMENTOS DEL DOM Y AUDIO
+        // ==========================================
+        const audio = document.getElementById('voice-note');
+        const playBtn = document.getElementById('btn-play');
+        const playIcon = document.getElementById('play-icon');
+        const playText = document.getElementById('play-text');
+        const reelLeft = document.getElementById('reel-left');
+        const reelRight = document.getElementById('reel-right');
+        const tapeStatus = document.getElementById('tape-status');
+        const progressBar = document.getElementById('progress-bar');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationTimeEl = document.getElementById('duration-time');
+
+        const playerSection = document.getElementById('player-section');
+        const rewardSection = document.getElementById('reward-section');
+        const expiredSection = document.getElementById('expired-section');
+        const countdownBanner = document.getElementById('countdown-banner');
+        const timerDisplay = document.getElementById('timer-display');
+
+        let maxWatchedTime = 0; // Evita que adelante la barra haciendo trampa
+
+        // ==========================================
+        // 3. CONTROL DEL TEMPORIZADOR DE EXPIRACIÓN
+        // ==========================================
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = expirationTimestamp - now;
+
+            if (distance <= 0) {
+                // Expiró (pasaron las 12:00 PM de hoy)
+                audio.pause();
+                playerSection.classList.add('hidden');
+                rewardSection.classList.add('hidden');
+                countdownBanner.classList.add('hidden');
+                expiredSection.classList.remove('hidden');
+                return;
+            }
+
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            timerDisplay.textContent = 
+                `${String(hours).padStart(2, '0')}h : ${String(minutes).padStart(2, '0')}m : ${String(seconds).padStart(2, '0')}s`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ==========================================
+        // 4. CONTROLES DEL CASSETTE Y AUDIO
+        // ==========================================
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "00:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        audio.addEventListener('loadedmetadata', () => {
+            durationTimeEl.textContent = formatTime(audio.duration);
+        });
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playIcon.classList.replace('fa-play', 'fa-pause');
+                    playText.textContent = 'PAUSE';
+                    playBtn.classList.add('active');
+                    reelLeft.classList.add('spinning');
+                    reelRight.classList.add('spinning');
+                    tapeStatus.textContent = 'REPRODUCIENDO...';
+                }).catch(err => {
+                    console.error("Error al reproducir:", err);
+                    tapeStatus.textContent = 'REVISA EL AUDIO';
+                });
+            } else {
+                audio.pause();
+                setPausedUI();
+            }
+        }
+
+        function setPausedUI() {
+            playIcon.classList.replace('fa-pause', 'fa-play');
+            playText.textContent = 'PLAY';
+            playBtn.classList.remove('active');
+            reelLeft.classList.remove('spinning');
+            reelRight.classList.remove('spinning');
+            tapeStatus.textContent = 'EN PAUSA';
+        }
+
+        function stopAudio() {
+            audio.pause();
+            audio.currentTime = 0;
+            setPausedUI();
+            tapeStatus.textContent = 'DETENIDO';
+        }
+
+        function rewindAudio() {
+            audio.currentTime = 0;
+            tapeStatus.textContent = 'REBOBINADO';
+        }
+
+        // Actualizar barra de progreso mientras suena
+        audio.addEventListener('timeupdate', () => {
+            if (audio.currentTime > maxWatchedTime) {
+                maxWatchedTime = audio.currentTime;
+            }
+            const progressPercent = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+        });
+
+        // Evento cuando termina toda la nota de voz -> ¡PREMIO!
+        audio.addEventListener('ended', () => {
+            setPausedUI();
+            tapeStatus.textContent = '¡CINTA COMPLETADA!';
+            unlockReward();
+        });
+
+        // ==========================================
+        // 5. DESBLOQUEO DEL PREMIO Y EFECTOS
+        // ==========================================
+        function unlockReward() {
+            playerSection.classList.add('hidden');
+            rewardSection.classList.remove('hidden');
+            
+            setTimeout(() => {
+                rewardSection.classList.remove('scale-95', 'opacity-0');
+                rewardSection.classList.add('scale-100', 'opacity-100');
+                launchConfetti();
+            }, 50);
+        }
+
+        function backToCassette() {
+            rewardSection.classList.add('hidden', 'scale-95', 'opacity-0');
+            playerSection.classList.remove('hidden');
+            audio.currentTime = 0;
+        }
+
+        function launchConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ef4444', '#fbbf24', '#22c55e', '#f472b6']
+                });
+            }
+        }
+
+        // ==========================================
+        // 6. GENERADOR DE NIEVE NAVIDEÑA
+        // ==========================================
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            snow.textContent = ['❄', '❅', '❆', '•'][Math.floor(Math.random() * 4)];
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            snow.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            const duration = Math.random() * 5 + 5;
+            snow.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(snow);
+            
+            setTimeout(() => {
+                snow.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createSnowflake, 350);
+    </script>
+</body>
+</html>
